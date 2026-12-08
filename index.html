@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-Brosur PMB 2027 – STMIK Triguna Dharma</title>
+<meta name="claude:search" content="Flipbook online brosur Penerimaan Mahasiswa Baru 2027/2028 STMIK Triguna Dharma. Pembaca membalik enam halaman brosur seperti buku, dengan tombol navigasi, gambar mini halaman, zoom, dan layar penuh. Tampil di latar biru tua bergaya brosur kampus. Juga disebut e-brochure, e-booklet atau page-flip brochure.">
+<meta name="description" content="Brosur digital Penerimaan Mahasiswa Baru 2027/2028 STMIK Triguna Dharma, Medan. Uang pendaftaran & uang pembangunan GRATIS, biaya all in one, uang kuliah bisa dicicil 10x.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="E-Brosur PMB 2027/2028 – STMIK Triguna Dharma">
+<meta property="og:description" content="Uang pendaftaran & uang pembangunan GRATIS. Baca brosur lengkapnya di sini.">
+<meta property="og:image" content="og-image.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#072a86">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+<style>
+/* VOICE: promosi kampus yang rapi, ramah, percaya diri
+   IDEA: brosur lipat tiga yang dibuka seperti buku di atas meja biru
+   PICTURE: buku itu sendiri, sebesar mungkin, dengan bayangan lipatan
+   COLOUR+TYPE: biru brosur #0b3fb4/#062066, kuning #ffd23f; Anton + Plus Jakarta Sans
+   LAYOUT: header tipis, buku di tengah, bilah kontrol + gambar mini di bawah */
+:root{color-scheme:dark;--bg:#072a86;--deep:#051a55;--ink:#fff;--mute:#bcd0ff;--acc:#ffd23f;--bar:rgba(4,20,70,.72)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 90% at 50% 0%,#1557e0 0%,var(--bg) 45%,var(--deep) 100%);color:var(--ink);font:15px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.09) 1.6px,transparent 1.7px);background-size:26px 26px;mask-image:linear-gradient(#000,transparent 70%)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:relative;z-index:2;display:flex;align-items:center;gap:12px;padding:10px max(3vw,14px);background:var(--bar);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.08)}
+.logo{width:38px;height:38px;border-radius:50%;flex:none;box-shadow:0 0 0 2px var(--acc)}
+.ttl{display:flex;flex-direction:column;line-height:1.15;margin-right:auto}
+.ttl b{font:400 20px/1.05 Anton,sans-serif;letter-spacing:.02em}
+.ttl span{font-size:12.5px;color:var(--mute);font-weight:600}
+.cta{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;background:var(--acc);color:#061c5c;font-weight:800;text-decoration:none;font-size:14px}
+.cta:hover{background:#ffe07a}
+@media(max-width:560px){.ttl b{font-size:17px}.ttl span{font-size:11.5px}.cta{padding:0 12px;font-size:13px}.cta .lg{display:none}}
+</style>
+<header class="top">
+  <img class="logo" src="logo.png" alt="Logo STMIK Triguna Dharma">
+  <div class="ttl"><b>E-BROSUR PMB 2027/2028</b><span>STMIK Triguna Dharma · Medan</span></div>
+  <a class="cta" href="https://pmb.trigunadharma.ac.id" target="_blank" rel="noopener">Daftar<span class="lg"> Online</span>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+</header>
+
+<style>
+.stage{flex:1;position:relative;display:grid;place-items:center;padding:14px 10px 30px;min-height:0}
+.bookwrap{position:relative;margin:auto;transition:transform .5s ease}
+.bookwrap.closed-front{transform:translateX(-25%)}
+.bookwrap.closed-back{transform:translateX(25%)}
+#book{margin:0 auto}
+.page{background:#fff;overflow:hidden}.page.cut{background:transparent}
+.page img{display:block;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.side{position:absolute;top:50%;translate:0 -50%;z-index:3;width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.14);display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(6px)}
+.side:hover{background:var(--acc);color:#061c5c}
+.side:disabled{opacity:0;pointer-events:none}
+.side.prev{left:max(1.5vw,6px)}.side.next{right:max(1.5vw,6px)}
+.loading{position:absolute;inset:0;display:grid;place-content:center;gap:12px;text-align:center;color:var(--mute);font-weight:700}
+.loading i{display:block;width:220px;height:6px;border-radius:9px;background:rgba(255,255,255,.15);overflow:hidden}
+.loading i b{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}
+.hint{margin:0;position:absolute;bottom:6px;left:0;right:0;text-align:center;font-size:12.5px;color:var(--mute);pointer-events:none;transition:opacity .6s}
+.hs{display:none}
+@media(max-width:700px){.side{display:none}.hl{display:none}.hs{display:inline}}
+</style>
+<main class="stage" id="stage">
+  <div class="loading" id="loading">Memuat brosur…<i><b id="bar"></b></i><span id="pct">0 dari 6 halaman</span></div>
+  <button class="side prev" id="sPrev" aria-label="Halaman sebelumnya" disabled><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+  <div class="bookwrap closed-front" id="wrap" hidden>
+    <div id="book"></div>
+  </div>
+  <button class="side next" id="sNext" aria-label="Halaman berikutnya"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+  <p class="hint" id="hint"><span class="hl">Klik atau geser sudut halaman untuk membalik · klik dua kali untuk memperbesar</span><span class="hs">Geser untuk membalik · ketuk 2× untuk zoom</span></p>
+</main>
+
+<style>
+.bar{position:relative;z-index:2;display:flex;flex-direction:column;gap:8px;padding:8px max(3vw,10px) 12px;background:var(--bar);backdrop-filter:blur(8px);border-top:1px solid rgba(255,255,255,.08)}
+.ctrl{display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:wrap}
+.ib{width:44px;height:44px;border:0;border-radius:12px;background:transparent;display:grid;place-items:center;cursor:pointer}
+a.ib{text-decoration:none}.ib:hover{background:rgba(255,255,255,.12)}.ib:disabled{opacity:.35;cursor:default;background:none}
+.ib[aria-pressed=true]{background:rgba(255,210,63,.2);color:var(--acc)}
+.num{min-width:150px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.num small{display:block;font-size:12px;font-weight:600;color:var(--mute)}
+.sep{width:1px;height:26px;background:rgba(255,255,255,.18);margin:0 6px}
+.thumbs{display:flex;gap:10px;justify-content:center;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 4px 2px}
+.thumbs[hidden]{display:none}
+.th{flex:none;scroll-snap-align:center;border:0;padding:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11.5px;font-weight:700;color:var(--mute);width:76px}
+.th img{width:52px;height:85px;object-fit:cover;border-radius:4px;box-shadow:0 3px 10px rgba(0,0,0,.35);outline:2px solid transparent;outline-offset:2px;transition:outline-color .2s,transform .2s}
+.th:hover img{transform:translateY(-2px)}
+.th.on{color:#fff}.th.on img{outline-color:var(--acc)}
+.th span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+@media(max-width:560px){.num{min-width:104px;font-size:14px}.sep,.opt{display:none}.th{width:62px}.th img{width:44px;height:72px}}
+@media(max-height:620px){.thumbs{display:none}}
+</style>
+<nav class="bar" aria-label="Kontrol flipbook">
+  <div class="ctrl">
+    <button class="ib opt" id="bFirst" aria-label="Halaman pertama"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 18-6-6 6-6M7 6v12"/></svg></button>
+    <button class="ib" id="bPrev" aria-label="Halaman sebelumnya"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+    <div class="num" id="num" aria-live="polite">Sampul Depan<small>Halaman 1 dari 6</small></div>
+    <button class="ib" id="bNext" aria-label="Halaman berikutnya"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+    <button class="ib opt" id="bLast" aria-label="Halaman terakhir"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 18 6-6-6-6M17 6v12"/></svg></button>
+    <span class="sep"></span>
+    <button class="ib" id="bZoom" aria-label="Perbesar halaman"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg></button>
+    <button class="ib" id="bThumbs" aria-label="Tampilkan gambar mini" aria-pressed="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></button>
+    <a class="ib" id="bPdf" href="Brosur-PMB-2027-STMIK-Triguna-Dharma.pdf" download aria-label="Unduh PDF" title="Unduh PDF"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a>
+    <button class="ib opt" id="bFull" aria-label="Layar penuh"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  </div>
+  <div class="thumbs" id="thumbs"></div>
+</nav>
+
+<style>
+.zoom{position:fixed;inset:0;z-index:10;background:rgba(3,12,40,.97);display:flex;flex-direction:column}
+.zoom[hidden]{display:none}
+.zbar{display:flex;align-items:center;gap:4px;padding:8px 12px;justify-content:space-between}
+.zbar b{font-weight:700;padding-left:6px}
+.zbar div{display:flex;gap:2px;align-items:center}
+.zview{flex:1;overflow:hidden;position:relative;cursor:grab;touch-action:none}
+.zview.drag{cursor:grabbing}
+.zview img{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;user-select:none;-webkit-user-drag:none;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.zpct{min-width:54px;text-align:center;font-variant-numeric:tabular-nums;font-weight:700;font-size:14px}
+</style>
+<div class="zoom" id="zoom" hidden role="dialog" aria-modal="true" aria-label="Halaman diperbesar">
+  <div class="zbar">
+    <b id="zTitle">Sampul Depan</b>
+    <div>
+      <button class="ib" id="zPrev" aria-label="Halaman sebelumnya"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+      <button class="ib" id="zNext" aria-label="Halaman berikutnya"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+      <span class="sep"></span>
+      <button class="ib" id="zOut" aria-label="Perkecil"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+      <span class="zpct" id="zPct">100%</span>
+      <button class="ib" id="zIn" aria-label="Perbesar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+      <button class="ib" id="zFit" aria-label="Sesuaikan layar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      <button class="ib" id="zClose" aria-label="Tutup"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+  </div>
+  <div class="zview" id="zview"><img id="zImg" alt=""></div>
+</div>
+
+<script src="page-flip.browser.js"></script>
+<script>
+{
+const PAGES=[
+  {f:'pages/1.webp',t:'pages/t1.webp',n:'Sampul Depan'},
+  {f:'pages/2.webp',t:'pages/t2.webp',n:'Program Studi'},
+  {f:'pages/3.webp',t:'pages/t3.webp',n:'Lipatan Dalam'},
+  {f:'pages/4.webp',t:'pages/t4.webp',n:'Biaya Pendidikan'},
+  {f:'pages/5.webp',t:'pages/t5.webp',n:'Pendaftaran & Beasiswa'},
+  {f:'pages/6.webp',t:'pages/t6.webp',n:'Sampul Belakang'}
+];
+const N=PAGES.length, RATIO=1299/2126;
+const $=id=>document.getElementById(id);
+const book=$('book'), wrap=$('wrap'), stage=$('stage');
+let pf=null, cur=0;
+
+// thumbnails
+$('thumbs').innerHTML=PAGES.map((p,i)=>`<button class="th" data-i="${i}" aria-label="Buka halaman ${i+1}: ${p.n}"><img src="${p.t}" alt="" width="52" height="85"><span>${i+1}. ${p.n}</span></button>`).join('');
+$('thumbs').addEventListener('click',e=>{const b=e.target.closest('.th');if(b)go(+b.dataset.i)});
+
+// size the book to the space available
+function fit(){
+  const r=stage.getBoundingClientRect();
+  const h=Math.max(260,r.height-44), w=r.width-(innerWidth<700?20:140);
+  const spread=w/h>RATIO*1.55;
+  const bw=Math.min(w, h*RATIO*(spread?2:1));
+  wrap.style.width=Math.floor(bw)+'px';
+  return spread;
+}
+
+// preload pages, showing real progress
+let done=0;
+const imgs=PAGES.map(p=>new Promise(res=>{const im=new Image();im.onload=im.onerror=()=>{done++;$('bar').style.width=(done/N*100)+'%';$('pct').textContent=done+' dari '+N+' halaman';res()};im.src=p.f}));
+Promise.all(imgs).then(init);
+
+function init(){
+  book.innerHTML=PAGES.map((p,i)=>`<div class="page${i===1?' cut':''}" data-density="${i===0||i===N-1?'hard':'soft'}"><img src="${p.f}" alt="Brosur halaman ${i+1}: ${p.n}"></div>`).join('');
+  wrap.hidden=false; $('loading').remove();
+  fit();
+  pf=new St.PageFlip(book,{width:650,height:Math.round(650/RATIO),size:'stretch',minWidth:200,maxWidth:1300,minHeight:200,maxHeight:2126,showCover:true,usePortrait:true,maxShadowOpacity:.45,mobileScrollSupport:false,flippingTime:800,swipeDistance:20,autoSize:true});
+  pf.loadFromHTML(book.querySelectorAll('.page'));
+  pf.on('flip',e=>{cur=e.data;update();});
+  pf.on('changeOrientation',update);
+  const start=fromHash();
+  if(start>0) pf.turnToPage(start), cur=start;
+  update();
+  book.addEventListener('dblclick',e=>{const pg=e.target.closest('.page');const i=pg?[...book.querySelectorAll('.page')].indexOf(pg):cur;openZoom(i>=0?i:cur)});
+  setTimeout(()=>{$('hint').style.opacity=0},6000);
+}
+
+function portrait(){return pf&&pf.getOrientation()==='portrait'}
+function visible(){ // indices of pages on screen
+  if(!pf) return [0];
+  const i=pf.getCurrentPageIndex();
+  if(portrait()||i===0||i===N-1) return [i];
+  const l=i%2? i : i-1; return [l,l+1].filter(x=>x<N);
+}
+function update(){
+  if(!pf) return;
+  cur=pf.getCurrentPageIndex();
+  const v=visible();
+  $('num').innerHTML='';
+  const t=document.createElement('span');t.textContent=v.map(i=>PAGES[i].n).join(' · ');
+  const s=document.createElement('small');s.textContent=(v.length>1?'Halaman '+(v[0]+1)+'–'+(v[1]+1):'Halaman '+(v[0]+1))+' dari '+N;
+  $('num').append(t,s);
+  const atStart=v[0]===0, atEnd=v[v.length-1]===N-1;
+  ['bPrev','sPrev','bFirst'].forEach(id=>$(id).disabled=atStart);
+  ['bNext','sNext','bLast'].forEach(id=>$(id).disabled=atEnd);
+  document.querySelectorAll('.th').forEach(b=>b.classList.toggle('on',v.includes(+b.dataset.i)));
+  const on=document.querySelector('.th.on'); if(on) on.scrollIntoView({block:'nearest',inline:'center'});
+  wrap.classList.toggle('closed-front',!portrait()&&v[0]===0);
+  wrap.classList.toggle('closed-back',!portrait()&&v[0]===N-1);
+  try{history.replaceState(null,'','#hal-'+(v[0]+1))}catch(e){}
+}
+function fromHash(){const m=/^#hal-(\d+)$/.exec(location.hash);return m?Math.min(N-1,Math.max(0,+m[1]-1)):0}
+function go(i){if(!pf)return;i=Math.max(0,Math.min(N-1,i));if(visible().includes(i))return;pf.flip(i,'top')}
+const next=()=>pf&&pf.flipNext(), prev=()=>pf&&pf.flipPrev();
+$('bNext').onclick=next;$('sNext').onclick=next;$('bPrev').onclick=prev;$('sPrev').onclick=prev;
+$('bFirst').onclick=()=>go(0);$('bLast').onclick=()=>go(N-1);
+$('bThumbs').onclick=()=>{const t=$('thumbs');t.hidden=!t.hidden;$('bThumbs').setAttribute('aria-pressed',String(!t.hidden));setTimeout(fit,0)};
+$('bFull').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch(e){$('bFull').disabled=true}};
+addEventListener('hashchange',()=>{const i=fromHash();if(pf&&!visible().includes(i))pf.flip(i,'top')});
+addEventListener('resize',()=>{fit();if(pf)setTimeout(update,60)});
+addEventListener('keydown',e=>{
+  if(!$('zoom').hidden){if(e.key==='Escape')closeZoom();else if(e.key==='ArrowRight')zStep(1);else if(e.key==='ArrowLeft')zStep(-1);else if(e.key==='+'||e.key==='=')zBy(1.25);else if(e.key==='-')zBy(.8);return}
+  if(e.target.closest('input,textarea'))return;
+  if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();next()}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();prev()}
+  else if(e.key==='Home')go(0);else if(e.key==='End')go(N-1);
+});
+
+// zoom viewer: wheel / pinch / drag to pan
+const zv=$('zview'), zi=$('zImg');
+let zi_i=0, sc=1, tx=0, ty=0, fitSc=1;
+function apply(){zi.style.transform=`translate(${tx}px,${ty}px) scale(${sc})`;$('zPct').textContent=Math.round(sc/fitSc*100)+'%'}
+function zFit(){const r=zv.getBoundingClientRect();fitSc=Math.min((r.width-24)/1299,(r.height-24)/2126);sc=fitSc;tx=(r.width-1299*sc)/2;ty=(r.height-2126*sc)/2;apply()}
+function zAt(f,cx,cy){const ns=Math.min(fitSc*6,Math.max(fitSc,sc*f));tx=cx-(cx-tx)*ns/sc;ty=cy-(cy-ty)*ns/sc;sc=ns;if(sc===fitSc)return zFit();apply()}
+function zBy(f){const r=zv.getBoundingClientRect();zAt(f,r.width/2,r.height/2)}
+function openZoom(i){zi_i=i;$('zoom').hidden=false;showZ();$('zClose').focus()}
+function showZ(){zi.src=PAGES[zi_i].f;zi.width=1299;zi.height=2126;zi.alt='Brosur halaman '+(zi_i+1)+': '+PAGES[zi_i].n;$('zTitle').textContent=(zi_i+1)+'. '+PAGES[zi_i].n;$('zPrev').disabled=zi_i===0;$('zNext').disabled=zi_i===N-1;zFit()}
+function zStep(d){const i=zi_i+d;if(i<0||i>=N)return;zi_i=i;showZ()}
+function closeZoom(){$('zoom').hidden=true;go(zi_i);$('bZoom').focus()}
+$('bZoom').onclick=()=>openZoom(visible()[0]);
+$('zClose').onclick=closeZoom;$('zIn').onclick=()=>zBy(1.4);$('zOut').onclick=()=>zBy(1/1.4);$('zFit').onclick=zFit;
+$('zPrev').onclick=()=>zStep(-1);$('zNext').onclick=()=>zStep(1);
+zv.addEventListener('wheel',e=>{e.preventDefault();const r=zv.getBoundingClientRect();zAt(e.deltaY<0?1.15:1/1.15,e.clientX-r.left,e.clientY-r.top)},{passive:false});
+zv.addEventListener('dblclick',e=>{const r=zv.getBoundingClientRect();sc>fitSc*1.05?zFit():zAt(2.5,e.clientX-r.left,e.clientY-r.top)});
+const pts=new Map(); let last=null, pinch=null;
+zv.addEventListener('pointerdown',e=>{zv.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});zv.classList.add('drag');if(pts.size===2){const [a,b]=[...pts.values()];pinch=Math.hypot(a.x-b.x,a.y-b.y)}});
+zv.addEventListener('pointermove',e=>{
+  if(!pts.has(e.pointerId))return;
+  const p=pts.get(e.pointerId), nx=e.clientX, ny=e.clientY;
+  if(pts.size===2&&pinch){pts.set(e.pointerId,{x:nx,y:ny});const [a,b]=[...pts.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);const r=zv.getBoundingClientRect();zAt(d/pinch,(a.x+b.x)/2-r.left,(a.y+b.y)/2-r.top);pinch=d;return}
+  tx+=nx-p.x;ty+=ny-p.y;pts.set(e.pointerId,{x:nx,y:ny});apply();
+});
+const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=null;if(!pts.size)zv.classList.remove('drag')};
+zv.addEventListener('pointerup',up);zv.addEventListener('pointercancel',up);
+addEventListener('resize',()=>{if(!$('zoom').hidden)zFit()});
+}
+</script>
+</body>
+</html>
