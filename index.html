@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="E-Brosur PMB 2027/2028 – STMIK Triguna Dharma">
 <meta property="og:description" content="Uang pendaftaran & uang pembangunan GRATIS. Baca brosur lengkapnya di sini.">
-<meta property="og:image" content="https://e-brosur-triguna-dharma-2027.vercel.app/og-image.jpg">
+<meta property="og:image" content="og-image.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#072a86">
@@ -94,11 +94,11 @@ a.ib{text-decoration:none}.ib:hover{background:rgba(255,255,255,.12)}.ib:disable
 .thumbs{display:flex;gap:10px;justify-content:center;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 4px 2px}
 .thumbs[hidden]{display:none}
 .th{flex:none;scroll-snap-align:center;border:0;padding:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11.5px;font-weight:700;color:var(--mute);width:76px}
-.th img{width:52px;height:85px;object-fit:cover;border-radius:4px;box-shadow:0 3px 10px rgba(0,0,0,.35);outline:2px solid transparent;outline-offset:2px;transition:outline-color .2s,transform .2s}
+.th img{width:52px;height:91px;object-fit:cover;border-radius:4px;box-shadow:0 3px 10px rgba(0,0,0,.35);outline:2px solid transparent;outline-offset:2px;transition:outline-color .2s,transform .2s}
 .th:hover img{transform:translateY(-2px)}
 .th.on{color:#fff}.th.on img{outline-color:var(--acc)}
 .th span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-@media(max-width:560px){.num{min-width:104px;font-size:14px}.sep,.opt{display:none}.th{width:62px}.th img{width:44px;height:72px}}
+@media(max-width:560px){.num{min-width:104px;font-size:14px}.sep,.opt{display:none}.th{width:62px}.th img{width:44px;height:77px}}
 @media(max-height:620px){.thumbs{display:none}}
 </style>
 <nav class="bar" aria-label="Kontrol flipbook">
@@ -150,19 +150,19 @@ a.ib{text-decoration:none}.ib:hover{background:rgba(255,255,255,.12)}.ib:disable
 {
 const PAGES=[
   {f:'pages/1.webp',t:'pages/t1.webp',n:'Sampul Depan'},
-  {f:'pages/2.webp',t:'pages/t2.webp',n:'Program Studi'},
-  {f:'pages/3.webp',t:'pages/t3.webp',n:'Lipatan Dalam'},
-  {f:'pages/4.webp',t:'pages/t4.webp',n:'Biaya Pendidikan'},
-  {f:'pages/5.webp',t:'pages/t5.webp',n:'Pendaftaran & Beasiswa'},
-  {f:'pages/6.webp',t:'pages/t6.webp',n:'Sampul Belakang'}
+  {f:'pages/2.webp',t:'pages/t2.webp',n:'Fasilitas Kampus'},
+  {f:'pages/3.webp',t:'pages/t3.webp',n:'#LangkahPasti'},
+  {f:'pages/4.webp',t:'pages/t4.webp',n:'Jadwal & Beasiswa'},
+  {f:'pages/5.webp',t:'pages/t5.webp',n:'Biaya & Pendaftaran'},
+  {f:'pages/6.webp',t:'pages/t6.webp',n:'Prospek Kerja'}
 ];
-const N=PAGES.length, RATIO=1299/2126;
+const N=PAGES.length, RATIO=1299/2274;
 const $=id=>document.getElementById(id);
 const book=$('book'), wrap=$('wrap'), stage=$('stage');
 let pf=null, cur=0;
 
 // thumbnails
-$('thumbs').innerHTML=PAGES.map((p,i)=>`<button class="th" data-i="${i}" aria-label="Buka halaman ${i+1}: ${p.n}"><img src="${p.t}" alt="" width="52" height="85"><span>${i+1}. ${p.n}</span></button>`).join('');
+$('thumbs').innerHTML=PAGES.map((p,i)=>`<button class="th" data-i="${i}" aria-label="Buka halaman ${i+1}: ${p.n}"><img src="${p.t}" alt="" width="52" height="91"><span>${i+1}. ${p.n}</span></button>`).join('');
 $('thumbs').addEventListener('click',e=>{const b=e.target.closest('.th');if(b)go(+b.dataset.i)});
 
 // size the book to the space available
@@ -181,10 +181,10 @@ const imgs=PAGES.map(p=>new Promise(res=>{const im=new Image();im.onload=im.oner
 Promise.all(imgs).then(init);
 
 function init(){
-  book.innerHTML=PAGES.map((p,i)=>`<div class="page${i===1?' cut':''}" data-density="${i===0||i===N-1?'hard':'soft'}"><img src="${p.f}" alt="Brosur halaman ${i+1}: ${p.n}"></div>`).join('');
+  book.innerHTML=PAGES.map((p,i)=>`<div class="page${i===N-1?' cut':''}" data-density="${i===0||i===N-1?'hard':'soft'}"><img src="${p.f}" alt="Brosur halaman ${i+1}: ${p.n}"></div>`).join('');
   wrap.hidden=false; $('loading').remove();
   fit();
-  pf=new St.PageFlip(book,{width:650,height:Math.round(650/RATIO),size:'stretch',minWidth:200,maxWidth:1300,minHeight:200,maxHeight:2126,showCover:true,usePortrait:true,maxShadowOpacity:.45,mobileScrollSupport:false,flippingTime:800,swipeDistance:20,autoSize:true});
+  pf=new St.PageFlip(book,{width:650,height:Math.round(650/RATIO),size:'stretch',minWidth:200,maxWidth:1300,minHeight:200,maxHeight:2274,showCover:true,usePortrait:true,maxShadowOpacity:.45,mobileScrollSupport:false,flippingTime:800,swipeDistance:20,autoSize:true});
   pf.loadFromHTML(book.querySelectorAll('.page'));
   pf.on('flip',e=>{cur=e.data;update();});
   pf.on('changeOrientation',update);
@@ -240,11 +240,11 @@ addEventListener('keydown',e=>{
 const zv=$('zview'), zi=$('zImg');
 let zi_i=0, sc=1, tx=0, ty=0, fitSc=1;
 function apply(){zi.style.transform=`translate(${tx}px,${ty}px) scale(${sc})`;$('zPct').textContent=Math.round(sc/fitSc*100)+'%'}
-function zFit(){const r=zv.getBoundingClientRect();fitSc=Math.min((r.width-24)/1299,(r.height-24)/2126);sc=fitSc;tx=(r.width-1299*sc)/2;ty=(r.height-2126*sc)/2;apply()}
+function zFit(){const r=zv.getBoundingClientRect();fitSc=Math.min((r.width-24)/1299,(r.height-24)/2274);sc=fitSc;tx=(r.width-1299*sc)/2;ty=(r.height-2274*sc)/2;apply()}
 function zAt(f,cx,cy){const ns=Math.min(fitSc*6,Math.max(fitSc,sc*f));tx=cx-(cx-tx)*ns/sc;ty=cy-(cy-ty)*ns/sc;sc=ns;if(sc===fitSc)return zFit();apply()}
 function zBy(f){const r=zv.getBoundingClientRect();zAt(f,r.width/2,r.height/2)}
 function openZoom(i){zi_i=i;$('zoom').hidden=false;showZ();$('zClose').focus()}
-function showZ(){zi.src=PAGES[zi_i].f;zi.width=1299;zi.height=2126;zi.alt='Brosur halaman '+(zi_i+1)+': '+PAGES[zi_i].n;$('zTitle').textContent=(zi_i+1)+'. '+PAGES[zi_i].n;$('zPrev').disabled=zi_i===0;$('zNext').disabled=zi_i===N-1;zFit()}
+function showZ(){zi.src=PAGES[zi_i].f;zi.width=1299;zi.height=2274;zi.alt='Brosur halaman '+(zi_i+1)+': '+PAGES[zi_i].n;$('zTitle').textContent=(zi_i+1)+'. '+PAGES[zi_i].n;$('zPrev').disabled=zi_i===0;$('zNext').disabled=zi_i===N-1;zFit()}
 function zStep(d){const i=zi_i+d;if(i<0||i>=N)return;zi_i=i;showZ()}
 function closeZoom(){$('zoom').hidden=true;go(zi_i);$('bZoom').focus()}
 $('bZoom').onclick=()=>openZoom(visible()[0]);
